@@ -192,9 +192,19 @@
 
       try {
         const url = "https://www.googleapis.com/books/v1/volumes?q=" +
-                    encodeURIComponent(q) + "&maxResults=10&langRestrict=ko";
+                    encodeURIComponent(q) + "&maxResults=10";
         const res = await fetch(url);
         const data = await res.json();
+
+        // 구글 책 API가 에러를 돌려준 경우 (예: 요청 한도 초과)
+        if (data.error) {
+          if (data.error.code === 429) {
+            setStatus("검색 요청이 잠시 몰렸어요(한도 초과). 1~2분 뒤 다시 시도해주세요.");
+          } else {
+            setStatus("검색 서버 오류: " + (data.error.message || "잠시 후 다시 시도해주세요."));
+          }
+          return;
+        }
 
         if (!data.items || data.items.length === 0) {
           setStatus("검색 결과가 없어요. 다른 검색어로 시도해보세요.");
