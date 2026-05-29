@@ -224,18 +224,9 @@
       const el = document.createElement("div");
       el.className = "book";
 
-      const ribbonSvg =
-        '<svg viewBox="0 0 64 56" width="30" height="26" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
-          '<polygon points="4,8 4,40 32,24" fill="#f0a6c4"/>' +
-          '<polygon points="60,8 60,40 32,24" fill="#f0a6c4"/>' +
-          '<polygon points="28,24 20,52 33,33" fill="#d6679a"/>' +
-          '<polygon points="36,24 44,52 31,33" fill="#d6679a"/>' +
-          '<ellipse cx="32" cy="24" rx="6" ry="7" fill="#d6679a"/>' +
-        '</svg>';
-
       const cover = book.thumbnail
         ? '<img src="' + book.thumbnail + '" alt="표지" />'
-        : '<div class="no-cover">' + ribbonSvg + '</div>';
+        : '<div class="no-cover">📖</div>';
 
       const pages = book.pageCount ? (book.pageCount + "쪽") : "페이지 정보 없음";
 
